@@ -28,7 +28,6 @@
     pkgs.uv
     pkgs.volta
     # pkgs.vscode
-    pkgs.unstable.yazi
     pkgs.yt-dlp-light
     # pkgs.zoom-us
 
