@@ -8,5 +8,5 @@ play = [
 
 [plugin]
 prepend_previewers = [
-  { name = "*.md", run = "glow" },
+  { url = "*.md", run = "glow" },
 ]

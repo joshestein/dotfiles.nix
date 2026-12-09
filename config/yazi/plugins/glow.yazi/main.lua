@@ -1,3 +1,5 @@
+--- @since 26.9.1
+
 local M = {}
 
 function M:peek(job)
@@ -18,7 +20,7 @@ function M:peek(job)
 		:spawn()
 
 	if not child then
-		return require("code").peek(job)
+		return require("code"):peek(job)
 	end
 
 	local limit = job.area.h
@@ -26,7 +28,7 @@ function M:peek(job)
 	repeat
 		local next, event = child:read_line()
 		if event == 1 then
-			return require("code").peek(job)
+			return require("code"):peek(job)
 		elseif event ~= 0 then
 			break
 		end
@@ -39,14 +41,14 @@ function M:peek(job)
 
 	child:start_kill()
 	if job.skip > 0 and i < job.skip + limit then
-		ya.manager_emit("peek", {
+		ya.emit("peek", {
 			tostring(math.max(0, i - limit)),
 			only_if = job.file.url,
 			upper_bound = true,
 		})
 	else
-		lines = lines:gsub("\t", string.rep(" ", PREVIEW.tab_size))
-		ya.preview_widgets(job, { ui.Text.parse(lines):area(job.area) })
+		lines = lines:gsub("\t", string.rep(" ", rt.preview.tab_size))
+		ya.preview_widget(job, ui.Text.parse(lines):area(job.area))
 	end
 end
 
@@ -67,7 +69,7 @@ function M:seek(job)
 		scroll_offset = job.units
 	end
 
-	ya.manager_emit("peek", {
+	ya.emit("peek", {
 		math.max(0, cx.active.preview.skip + scroll_offset),
 		only_if = job.file.url,
 	})

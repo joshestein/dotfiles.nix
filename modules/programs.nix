@@ -48,6 +48,17 @@
     extraConfig = builtins.readFile ../config/tmux/tmux.conf;
   };
 
+  programs.yazi = {
+    enable = true;
+    package = pkgs.unstable.yazi;
+    # Keep the own `y` function in config/shell/functions.zsh
+    enableZshIntegration = false;
+    # Plugins from the same nixpkgs as the yazi binary, so they stay in sync
+    plugins = {
+      inherit (pkgs.unstable.yaziPlugins) full-border smart-enter smart-paste;
+    };
+  };
+
   programs.zsh = {
     enable = true;
     initContent = builtins.readFile ../config/.zshrc;

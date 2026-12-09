@@ -1,19 +1,20 @@
+--- @since 26.9.1
+
 local function setup()
 	ps.sub("cd", function()
 		local cwd = cx.active.current.cwd
 
-		if cwd:name() == "/home/josh" then
-			-- TODO: this is not working!
-			-- Don't show hidden folders in root
-			ya.manager_emit("show_hidden", { show_hidden = false })
+		-- Don't show hidden folders in home
+		if tostring(cwd) == os.getenv("HOME") then
+			ya.emit("hidden", { "hide" })
 		else
-			ya.manager_emit("show_hidden", { show_hidden = true })
+			ya.emit("hidden", { "show" })
 		end
 
 		if cwd:ends_with("Downloads") then
-			ya.manager_emit("sort", { "modified", reverse = true, dir_first = false })
+			ya.emit("sort", { "mtime", reverse = true, dir_first = false })
 		else
-			ya.manager_emit("sort", { "alphabetical", reverse = false, dir_first = true })
+			ya.emit("sort", { "alphabetical", reverse = false, dir_first = true })
 		end
 	end)
 end
