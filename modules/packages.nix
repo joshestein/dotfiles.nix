@@ -28,7 +28,7 @@
     pkgs.uv
     pkgs.volta
     # pkgs.vscode
-    pkgs.yt-dlp-light
+    pkgs.unstable.yt-dlp-light
     # pkgs.zoom-us
 
     # pyenv dependencies
