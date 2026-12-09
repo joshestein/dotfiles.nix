@@ -93,6 +93,9 @@
 
     MANPAGER="sh -c 'col -bx | bat -l man -p'";
     MANROFFOPT="-c";
+
+    # Volta manages pnpm as a tool, so pnpm runs with each project's pinned Node.
+    VOLTA_FEATURE_PNPM = "1";
   } // lib.optionalAttrs pkgs.stdenv.isDarwin {
     GOKU_EDN_CONFIG_FILE = "$HOME/.config/karabiner/karabiner.edn";
   };
