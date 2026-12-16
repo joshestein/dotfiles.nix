@@ -16,7 +16,6 @@ return {
     local dapui = require 'dapui'
 
     require('mason-nvim-dap').setup {
-      automatic_setup = true,
       handlers = {},
       ensure_installed = {},
     }
