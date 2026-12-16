@@ -10,17 +10,13 @@ return {
       -- Useful status updates for LSP.
       { 'j-hui/fidget.nvim', opts = {} },
 
-      -- `neodev` configures Lua LSP for your Neovim config, runtime and plugins
+      -- `lazydev` configures Lua LSP for your Neovim config, runtime and plugins
       -- used for completion, annotations and signatures of Neovim apis
       {
-        'folke/neodev.nvim',
+        'folke/lazydev.nvim',
+        ft = 'lua',
         opts = {
-          library = {
-            plugins = {
-              'nvim-dap-ui',
-            },
-            types = true,
-          },
+          library = { 'nvim-dap-ui' },
         },
       },
     },
@@ -134,7 +130,7 @@ return {
               procMacro = {
                 enable = true,
               },
-              checkOnSave = {
+              check = {
                 command = 'clippy',
               },
               diagnostics = {
@@ -175,19 +171,16 @@ return {
       })
       require('mason-tool-installer').setup { ensure_installed = ensure_installed }
 
+      -- Must run before mason-lspconfig enables the servers
+      vim.lsp.config('*', { capabilities = capabilities })
+      for server_name, server in pairs(servers) do
+        vim.lsp.config(server_name, server)
+      end
+
+      -- Enables every server installed through Mason
       require('mason-lspconfig').setup {
-        ensure_installed = {},
-        automatic_installation = false,
-        handlers = {
-          function(server_name)
-            local server = servers[server_name] or {}
-            -- This handles overriding only values explicitly passed
-            -- by the server configuration above. Useful when disabling
-            -- certain features of an LSP (for example, turning off formatting for tsserver)
-            server.capabilities = vim.tbl_deep_extend('force', {}, capabilities, server.capabilities or {})
-            require('lspconfig')[server_name].setup(server)
-          end,
-        },
+        -- stylua runs through conform, not as a language server
+        automatic_enable = { exclude = { 'stylua' } },
       }
     end,
   },
