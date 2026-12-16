@@ -23,9 +23,10 @@
   programs.fzf = {
     enable = true;
     enableZshIntegration = true;
-    changeDirWidgetCommand = "fd --type d --hidden --follow";
+    changeDirWidget.command = "fd --type d --hidden --follow";
     defaultCommand = "fd --hidden --follow";
-    fileWidgetCommand = "fd --hidden --follow";
+    fileWidget.command = "fd --hidden --follow";
+    historyWidget.command = ""; # Atuin owns Ctrl-R
     tmux = { enableShellIntegration = true; };
   };
 

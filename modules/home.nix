@@ -57,7 +57,7 @@
       "..." = "../..";
       "...." = "../../..";
       "....." = "../../../..";
-  } // lib.optionalAttrs pkgs.stdenv.isLinux {
+  } // lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
       pbcopy = "xclip -selection clipboard";
       pbpaste = "xclip -selection clipboard -o";
   };
@@ -71,7 +71,7 @@
     "$HOME/.local/share/JetBrains/Toolbox/apps/webstorm/bin/"
     "$HOME/.config/emacs/bin" # doom
     "$HOME/.emacs.d/bin" # doom
-  ] ++ lib.optionals pkgs.stdenv.isDarwin [
+  ] ++ lib.optionals pkgs.stdenv.hostPlatform.isDarwin [
     "$HOME/.docker/bin" # docker
     "$HOME/Applications/flameshot.app/Contents/MacOS"
     "/Applications/kitty.app/Contents/MacOS" # kitty, kitten
@@ -98,7 +98,7 @@
 
     # Volta manages pnpm as a tool, so pnpm runs with each project's pinned Node.
     VOLTA_FEATURE_PNPM = "1";
-  } // lib.optionalAttrs pkgs.stdenv.isDarwin {
+  } // lib.optionalAttrs pkgs.stdenv.hostPlatform.isDarwin {
     GOKU_EDN_CONFIG_FILE = "$HOME/.config/karabiner/karabiner.edn";
   };
 
@@ -113,7 +113,7 @@
   '';
 
   # Default-app associations. Config lives in config/duti/duti.conf
-  home.activation.duti = lib.hm.dag.entryAfter [ "writeBoundary" ] (lib.optionalString pkgs.stdenv.isDarwin ''
+  home.activation.duti = lib.hm.dag.entryAfter [ "writeBoundary" ] (lib.optionalString pkgs.stdenv.hostPlatform.isDarwin ''
     run ${pkgs.duti}/bin/duti "$HOME/.config/duti/duti.conf"
   '');
 
@@ -162,8 +162,8 @@
 
     in
       mkFileSet shared //
-      (lib.optionalAttrs pkgs.stdenv.isDarwin (mkFileSet darwin)) //
-      (lib.optionalAttrs pkgs.stdenv.isLinux (mkFileSet linux));
+      (lib.optionalAttrs pkgs.stdenv.hostPlatform.isDarwin (mkFileSet darwin)) //
+      (lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux (mkFileSet linux));
 
   imports = [ ./fd.nix ./git.nix ./packages.nix ./programs.nix ];
 }

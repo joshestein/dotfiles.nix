@@ -16,7 +16,7 @@
       # of, so it fails every lookup there. The osxkeychain helper ships in the
       # plain pkgs.git, avoiding the extra derivation the override forces.
       credential.helper =
-        if pkgs.stdenv.isDarwin
+        if pkgs.stdenv.hostPlatform.isDarwin
         then "${pkgs.git}/bin/git-credential-osxkeychain"
         else "${pkgs.git.override { withLibsecret = true; }}/bin/git-credential-libsecret";
       user = {

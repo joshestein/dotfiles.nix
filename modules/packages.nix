@@ -8,7 +8,7 @@
     pkgs.curl
     pkgs.deno
     pkgs.ffmpeg
-    pkgs.git-credential-manager
+    pkgs.unstable.git-credential-manager # not cached in stable, builds dotnet from source
     pkgs.glow # Markdown preview
     pkgs.unstable.gh
     pkgs.go
@@ -24,6 +24,7 @@
     pkgs.rsync
     pkgs.rustup
     pkgs.shellcheck
+    pkgs.tree-sitter # nvim-treesitter compiles parsers with this
     pkgs.typescript
     pkgs.uv
     pkgs.volta
@@ -32,18 +33,18 @@
     # pkgs.zoom-us
 
     # pyenv dependencies
-    pkgs.openssl_3_6
+    pkgs.openssl
     pkgs.readline
     pkgs.sqlite
     pkgs.xh # HTTPie alternative
     pkgs.xz
     pkgs.zlib
     pkgs.tcl
-  ] ++ lib.optionals pkgs.stdenv.isDarwin [
+  ] ++ lib.optionals pkgs.stdenv.hostPlatform.isDarwin [
     # pkgs.appcleaner
     # pkgs.karabiner-elements
     pkgs.duti
-  ] ++ lib.optionals pkgs.stdenv.isLinux [
+  ] ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [
     # GUI apps: installed as Homebrew casks on darwin (see darwin.nix)
     pkgs.unstable.google-chrome
     pkgs.unstable.obsidian
