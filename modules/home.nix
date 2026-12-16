@@ -130,6 +130,7 @@
         "ideavim"
         "kitty"
         "nvim"
+        "ruff"
         "shell"
         "yazi"
       ];

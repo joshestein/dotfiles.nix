@@ -1,0 +1,2 @@
+# Fallback for projects without their own ruff config
+line-length = 120
