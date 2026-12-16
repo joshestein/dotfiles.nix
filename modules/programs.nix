@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ lib, pkgs, ... }:
 {
   programs.atuin = {
     enable = true;
@@ -63,6 +63,9 @@
   programs.zsh = {
     enable = true;
     initContent = builtins.readFile ../config/.zshrc;
+    profileExtra = lib.optionalString pkgs.stdenv.hostPlatform.isDarwin ''
+      eval "$(/opt/homebrew/bin/brew shellenv)"
+    '';
     autosuggestion = { enable = true; };
     enableCompletion = true;
     syntaxHighlighting = { enable = true; };
