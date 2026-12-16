@@ -26,6 +26,8 @@ vim.opt.rtp:prepend(lazypath)
 require('lazy').setup({
   { import = 'plugins' }
 }, {
+  -- ~/.config/nvim is managed by Home Manager, so write the lockfile to the repo
+  lockfile = vim.fn.expand '~/.config/nix/nvim/lazy-lock.json',
   ui = {
     -- If you are using a Nerd Font: set icons to an empty table which will use the
     -- default lazy.nvim defined Nerd Font icons, otherwise define a unicode icons table
