@@ -74,6 +74,8 @@
   ] ++ lib.optionals pkgs.stdenv.isDarwin [
     "$HOME/.docker/bin" # docker
     "$HOME/Applications/flameshot.app/Contents/MacOS"
+    "/Applications/kitty.app/Contents/MacOS" # kitty, kitten
+    "$HOME/Library/Application Support/com.superlogical.rex/RexServer/Versions/Current/Rex Server.app/Contents/MacOS" # rex CLI, same build as the running Rex server
     "/opt/homebrew/opt/postgresql@17/bin"
   ];
 
